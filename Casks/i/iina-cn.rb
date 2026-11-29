@@ -1,6 +1,6 @@
 cask "iina-cn" do
-  version "1.5.1"
-  sha256 "f414507ec60bcfeda3a9f539f74470253e31b619d031e7a9e9a71519da1598cd"
+  version "1.5.2"
+  sha256 "59f72c0ce3d70f929ced4e4343124705db55fb2aa1acf46d7c8dd1e5b7134b17"
 
   url "https://mirrors.tuna.tsinghua.edu.cn/iina/IINA.v#{version}.dmg"
   name "IINA"
@@ -13,7 +13,7 @@ cask "iina-cn" do
   end
 
   conflicts_with cask: "iina"
-  depends_on :macos
+  depends_on macos: :monterey
 
   app "IINA.app"
   binary "#{appdir}/IINA.app/Contents/MacOS/iina-cli", target: "iina"
