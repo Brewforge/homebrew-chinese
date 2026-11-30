@@ -93,6 +93,10 @@ while IFS= read -r item_obj; do
     message=$(jq -r '.messages[0]' <<<"$item_obj")
     echo -e "$item: \033[0;31m$message\033[0m"
     skipped=$((skipped + 1))
+    # `skip` is a decision written into the cask itself, not a flake: the cask
+    # says it cannot be checked automatically, so a "cannot bump" issue is the
+    # expected state and would otherwise stay open forever.
+    report_success "$item" "livecheck 已在 cask 中标记 skip（${message}），改为人工跟进"
     continue
   fi
 
