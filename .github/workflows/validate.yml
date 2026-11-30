@@ -68,6 +68,34 @@ jobs:
 
       - name: Audit
         if: steps.changed.outputs.casks != ''
+        env:
+          CHANGED_CASKS: ${{ steps.changed.outputs.casks }}
         run: |
           cd "$(brew --repository brewforge/chinese)"
-          brew audit --strict --online --cask ${{ steps.changed.outputs.casks }}
+          # Casks whose upstream is only reachable from mainland China: GitHub
+          # hosted runners are all outside it, so `--online` fails on the
+          # vendor's overseas edge (cajviewer.cnki.net sits behind Tencent
+          # EdgeOne, whose overseas node serves a certificate that does not
+          # match the host). Such casks get the offline audit here and the
+          # online part is done by hand from China. Keep this list short, and
+          # only add a cask with its own comma- or space-free name plus a reason.
+          mainland_only="cajviewer"
+          online=""
+          offline=""
+          for cask in $CHANGED_CASKS; do
+            case " $mainland_only " in
+              *" $cask "*)
+                echo "::notice::$cask upstream is mainland-only: running the offline audit only"
+                offline+="$cask "
+                ;;
+              *)
+                online+="$cask "
+                ;;
+            esac
+          done
+          if [ -n "$online" ]; then
+            brew audit --strict --online --cask ${online% }
+          fi
+          if [ -n "$offline" ]; then
+            brew audit --strict --cask ${offline% }
+          fi
