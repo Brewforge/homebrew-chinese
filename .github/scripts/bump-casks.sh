@@ -14,11 +14,22 @@ echo "> Running brew livecheck..."
 items=$(brew livecheck --tap brewforge/chinese --extract-plist --full-name --json || echo "[]")
 
 # Tracking issues are the memory of this script: one open issue per cask that
-# cannot be bumped, closed automatically once a bump goes through again.
+# cannot be bumped, closed automatically once livecheck resolves again. They are
+# read once up front because recovery is checked for every cask, and a `gh` call
+# per cask would dominate the run.
+issues_file=$(mktemp)
+trap 'rm -f "$issues_file"' EXIT
+
 issue_for() {
   local cask="${1##*/}"
-  gh issue list --repo "$repo" --state open --label "$label" --search "$cask in:title" \
-    --json number --jq '.[0].number // empty' 2>/dev/null || true
+  # Exact title suffix: a substring search for `foo` also matches `foo-cn`.
+  awk -F'\t' -v cask="$cask" '$2 == cask { print $1; exit }' "$issues_file"
+}
+
+# A fence only opens a code block at the start of its own line, so the body is
+# assembled line by line instead of gluing `：``` inside the first sentence.
+body_with_block() {
+  printf '%s\n\n```\n%s\n```\n' "$1" "$2"
 }
 
 report_failure() {
@@ -26,33 +37,41 @@ report_failure() {
   number=$(issue_for "$item")
   if [ -n "$number" ]; then
     gh issue comment "$number" --repo "$repo" \
-      --body "仍在失败（[运行日志]($run_url)）：\`\`\`
-$reason
-\`\`\`" >/dev/null || true
+      --body "$(body_with_block "仍在失败（[运行日志]($run_url)）。" "$reason")" >/dev/null || true
     echo "> Commented on issue #$number"
   else
     gh issue create --repo "$repo" --label "$label" \
       --title "bump 失败：${item##*/}" \
-      --body "自动创建：[运行日志]($run_url)
-自动关闭条件：该 cask 能被 \`brew bump-cask-pr\` 正常升版。
-
-\`\`\`
-$reason
-\`\`\`" >/dev/null || echo "::warning::could not open issue for $item"
+      --body "$(body_with_block "自动创建：[运行日志]($run_url)
+自动关闭条件：该 cask 的 livecheck 恢复后能正常 bump（或本来就无需 bump）。" "$reason")" \
+      >/dev/null || echo "::warning::could not open issue for $item"
   fi
 }
 
+# An issue records "this cask cannot be bumped", so once livecheck resolves
+# again the record is stale: either a bump went through, or upstream is already
+# the cask's version. Leaving those open would pin a one-off livecheck blip
+# (timeout, user agent fallback) to the issue list forever.
 report_success() {
-  local item="$1" number
+  local item="$1" why="$2" number
   number=$(issue_for "$item")
   [ -n "$number" ] || return 0
   gh issue close "$number" --repo "$repo" --reason completed \
-    --comment "已能正常 bump（[运行日志]($run_url)），自动关闭。" >/dev/null || true
+    --comment "${why}（[运行日志]($run_url)），自动关闭。" >/dev/null || true
   echo "> Closed issue #$number"
 }
 
 gh label create "$label" --repo "$repo" --color "$label_color" \
   --description "brew bump-cask-pr 失败，需人工处理" --force >/dev/null 2>&1 || true
+
+# Abort instead of guessing: without the snapshot every failure would open a
+# duplicate issue next to the one that already tracks it.
+if ! gh issue list --repo "$repo" --state open --label "$label" --limit 1000 \
+  --json number,title \
+  --jq '.[] | "\(.number)\t\(.title | sub("^bump 失败： *"; ""))"' >"$issues_file"; then
+  echo "::error::could not list open '$label' issues; aborting to avoid duplicate issues"
+  exit 1
+fi
 
 bumped=()
 failed=()
@@ -79,6 +98,7 @@ while IFS= read -r item_obj; do
 
   if [ "$outdated" = "false" ]; then
     echo -e "$item: \033[0;32mUp-to-date\033[0m"
+    report_success "$item" "livecheck 已恢复，上游 ${current} 与 cask 一致，无需 bump"
     continue
   fi
 
@@ -93,10 +113,15 @@ while IFS= read -r item_obj; do
     echo "$item_obj"
     cat "$(brew edit --cask "$item" --print-path)"
     echo -e "\033[0;31m> Error: version.latest is null\033[0m"
+    # Carry livecheck's own message (timeout, 404, ...) into the issue: the
+    # generic sentence alone tells the maintainer nothing actionable.
+    detail=$(jq -r '(.messages // []) | join("; ")' <<<"$item_obj")
+    reason="version.latest is null (livecheck returned nothing)"
+    [ -z "$detail" ] || reason="${reason}：${detail}"
     failed+=("$item")
     failed_versions+=("unknown")
-    failed_reasons+=("version.latest is null (livecheck returned nothing)")
-    report_failure "$item" "version.latest is null (livecheck returned nothing)"
+    failed_reasons+=("${reason//|/\\|}")
+    report_failure "$item" "$reason"
     continue
   fi
 
@@ -109,7 +134,7 @@ while IFS= read -r item_obj; do
     printf '%s\n' "$output"
     echo "> Done for $item"
     bumped+=("$item")
-    report_success "$item"
+    report_success "$item" "已能正常 bump 到 ${latest}"
   else
     printf '%s\n' "$output"
     reason=$(printf '%s\n' "$output" | grep -E 'Download failed|curl: \(|SHA-256 mismatch|is not reachable|differs from|exception while auditing|##\[error\]' \
