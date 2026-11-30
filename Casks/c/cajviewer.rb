@@ -19,17 +19,15 @@ cask "cajviewer" do
       ]
   name "CAJViewer"
   desc "专业文献阅读器"
-  homepage "https://cajviewer.cnki.net"
+  homepage "https://cajviewer.cnki.net/"
 
+  # 站点由腾讯 EdgeOne 分发：境内解析到国内节点（证书 *.cnki.net 有效），
+  # 境外解析到 oversea 节点，其证书与 cajviewer.cnki.net 不匹配（浏览器报
+  # ERR_CERT_COMMON_NAME_INVALID，Homebrew 报 curl: (60)），改走 http 则
+  # 直接 418。GitHub Actions 在境外，既取不到页面也下不到安装包，自动升版
+  # 无法实现，改为人工跟进（#1611）。
   livecheck do
-    url :homepage
-    regex(/CAJViewer_v?(\d+(?:\.\d+)+)[._-](\d+)_#{arch}\.dmg/i)
-    strategy :page_match do |page, regex|
-      match = page.match(regex)
-      next if match.blank?
-
-      "#{match[1]},#{match[2]}"
-    end
+    skip "境外节点证书不匹配，仅国内可访问"
   end
 
   depends_on :macos
