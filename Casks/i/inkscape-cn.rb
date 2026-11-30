@@ -27,7 +27,9 @@ cask "inkscape-cn" do
     app_image "Inkscape-#{version.csv.first}.AppImage", target: "Inkscape.AppImage"
   end
 
-  url "https://mirror.nju.edu.cn/inkscapeInkscape-#{version.csv.second || version.csv.first}#{arch}.#{url_end}"
+  # The mirror keeps the upstream file name and directory layout.
+  release_version = version.csv.second || version.csv.first
+  url "https://mirror.nju.edu.cn/inkscape/Inkscape-#{release_version}#{arch}.#{url_end}"
   name "Inkscape"
   desc "Vector graphics editor"
   homepage "https://inkscape.org/"
