@@ -9,7 +9,10 @@ cask "blender-cn" do
 
   livecheck do
     url "https://download.blender.org/release/"
-    regex(/href=.*?blender[._-]v?(\d+(?:\.\d+)+)(?:[._-]macos)?[._-]#{arch}\.dmg/i)
+    # 本 cask 只提供 Apple Silicon，没有 `arch` stanza，插值 `#{arch}` 在这里是
+    # 空串（正则会退化成 `[._-]\.dmg`，永远不匹配，见 #1610），所以把 arm64
+    # 写死。多架构的上游 blender.rb 才用 `#{arch}`。
+    regex(/href=.*?blender[._-]v?(\d+(?:\.\d+)+)(?:[._-]macos)?[._-]arm64\.dmg/i)
     strategy :page_match do |page, regex|
       # Match major/minor versions from stable directory names
       major_minor_versions =
@@ -35,7 +38,9 @@ cask "blender-cn" do
     blender@lts-cn
   ]
   depends_on arch: :arm64
-  depends_on :macos
+  # 5.3.0 的 Blender.app 声明 LSMinimumSystemVersion 13.0，与上游 blender
+  # 一致要求 Ventura（`brew audit --strict` 会校验这一项）。
+  depends_on macos: :ventura
 
   app "Blender.app"
   command_wrapper "blender",
