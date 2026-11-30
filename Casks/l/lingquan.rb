@@ -1,6 +1,6 @@
 cask "lingquan" do
-  arch arm: "-arm64", intel: ""
-  folder = on_arch_conditional arm: "", intel: "/x64"
+  arch arm: "-arm64"
+  folder = on_arch_conditional intel: "/x64"
 
   version "1.1.5"
   sha256 :no_check
@@ -11,7 +11,9 @@ cask "lingquan" do
   homepage "https://lingquan.cool/"
 
   livecheck do
-    url "https://help.lingquan.cool/blog/"
+    # 该站点对 curl 默认 UA 偶发拒绝，回退到浏览器 UA 会触发弃用告警，
+    # 而 CI 设置了 HOMEBREW_DEVELOPER=1，告警即致命错误。显式指定以避免回退。
+    url "https://help.lingquan.cool/blog/", user_agent: :browser
     regex(/\d{4}-\d{2}-\d{2} v(\d+(\.\d+){2})/i)
   end
 
