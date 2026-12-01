@@ -79,15 +79,45 @@ failed_versions=()
 failed_reasons=()
 skipped=0
 
+# `brew livecheck` spends one request per cask with a hard 15s cap and no
+# retries, so a runner-side network blip is indistinguishable from a broken
+# cask. Retry the failures before reporting anything: a transient timeout must
+# not open an issue or comment on an existing one.
+retry_livecheck() {
+  local full_name result recovered attempt
+  full_name=$(jq -r '.cask' <<<"$1")
+  for attempt in 1 2; do
+    sleep 5
+    result=$(brew livecheck --cask "$full_name" --json 2>/dev/null || true)
+    recovered=$(jq -c '.[0] // empty' <<<"$result" 2>/dev/null || true)
+    [ -n "$recovered" ] || continue
+    [ "$(jq -r '.status // "ok"' <<<"$recovered")" = "error" ] && continue
+    printf '%s\n' "$recovered"
+    return 0
+  done
+  return 1
+}
+
+read_version_fields() {
+  local obj="$1"
+  status=$(jq -r '.status // "ok"' <<<"$obj")
+  current=$(jq -r '.version.current' <<<"$obj")
+  latest=$(jq -r '.version.latest' <<<"$obj")
+  outdated=$(jq -r '.version.outdated' <<<"$obj")
+  newer=$(jq -r '.version.newer_than_upstream' <<<"$obj")
+}
+
 while IFS= read -r item_obj; do
   item=$(jq -r '.cask' <<<"$item_obj")
-  status=$(jq -r '.status' <<<"$item_obj")
-  current=$(jq -r '.version.current' <<<"$item_obj")
-  latest=$(jq -r '.version.latest' <<<"$item_obj")
-  outdated=$(jq -r '.version.outdated' <<<"$item_obj")
-  newer=$(jq -r '.version.newer_than_upstream' <<<"$item_obj")
+  read_version_fields "$item_obj"
 
   echo "---"
+
+  if [ "$status" = "error" ] && retried=$(retry_livecheck "$item_obj"); then
+    echo -e "$item: \033[0;33mlivecheck failed once, recovered on retry\033[0m"
+    item_obj="$retried"
+    read_version_fields "$item_obj"
+  fi
 
   if [ "$status" = "skipped" ]; then
     message=$(jq -r '.messages[0]' <<<"$item_obj")
