@@ -12,9 +12,15 @@ cask "i4tools" do
     skip "no available info"
   end
 
+  # url 是 i4.cn 的短链，302 到 d-updater.i4.cn 上的
+  # i4Tools_v9.12.019_arm64.dmg（只有 arm64 构建，dmg 内的
+  # Distribution 也是 hostArchitectures="arm64"）。
+  depends_on arch: :arm64
   depends_on :macos
 
-  pkg "i4tools#{arch}.pkg"
+  # 没有 arch stanza 时插值 `#{arch}` 是空串，会拼成 i4tools.pkg 并报
+  # 「Could not find PKG source file」，所以直接写 dmg 里的文件名。
+  pkg "i4tools_arm64.pkg"
 
   uninstall quit:    "cn.i4tools.mac",
             pkgutil: "cn.i4tools.mac"
