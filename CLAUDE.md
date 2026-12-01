@@ -48,26 +48,16 @@ end
 
 ## 收录判据
 
-按以下顺序判断一个新软件请求（issue 模板 `新软件`）该不该收、怎么收：
+新软件请求按共享仓库的 [CASK-POLICY.md](https://github.com/Brewforge/.github/blob/main/CASK-POLICY.md)
+判定（三个 tap 共用一份，规则细节都在那里）。要点，按顺序：
 
-1. **App Store 有 macOS 版 → 不收 cask，建议用 `mas`**。判定：
+1. **App Store 有 macOS 版 → 用 `mas`，不收 cask**
+2. 下载地址必须能自动化：免鉴权直链，或公开版本清单
+3. `auth_key`/`SESSID` 这类会话签名链接不可用
+4. `sha256` 默认固定；`version :latest` + `sha256 :no_check` 需在 PR 里说明理由
+5. 上游沉寂或链接失效：先取证（最后提交/发布时间、状态码），再决定关闭还是留开
 
-   ```console
-   $ curl -s "https://itunes.apple.com/lookup?id=<app-id>&country=cn"
-   kind=mac-software                      # macOS 应用，可用 mas install <app-id>
-   kind=software + supportedDevices 含 MacDesktop-*   # iOS 应用可在 Apple Silicon 运行，同样用 mas
-   kind=software 且不含 MacDesktop-*      # iOS only，mas 不适用
-   ```
-
-   `mas` 自带更新，比 cask 更省事；收 cask 只在 App Store 没有 macOS 版时才有意义。
-
-2. **分发地址必须能自动化**：免鉴权直链，或有公开版本清单（`latest.json` / appcast / GitHub releases）。两者都没有就不收——cask 无法在安装时调接口换地址。
-
-3. **签名/会话链接不可用**：带 `auth_key`、`SESSID`、`signature` 等参数的下载地址会过期，写进 `url` 当天就可能失效（见 #1308）。
-
-4. **`sha256 :no_check` 不作为默认选择**：优先固定 `sha256`。只有上游确实只给滚动文件名、且没有版本清单时，才用 `version :latest` + `sha256 :no_check`，并在 PR 描述里写明理由。
-
-5. 上游长期不活跃、或下载地址已消失的请求，先在 issue 里给出核查证据（最后提交/发布时间、链接状态码），再决定关闭还是留开等上游。
+本仓特有的字段顺序、提交规范、README 分类见下文。
 
 ## 提交规范
 
