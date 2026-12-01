@@ -7,6 +7,7 @@ run_url="${GITHUB_SERVER_URL:-https://github.com}/$repo/actions/runs/${GITHUB_RU
 summary="${GITHUB_STEP_SUMMARY:-/dev/null}"
 label="bump失败"
 label_color="FBCA04"
+assignee="${BUMP_ASSIGNEE:-Oscaner}"
 bump_options=(--verbose)
 
 echo "> Running brew livecheck..."
@@ -40,7 +41,7 @@ report_failure() {
       --body "$(body_with_block "仍在失败（[运行日志]($run_url)）。" "$reason")" >/dev/null || true
     echo "> Commented on issue #$number"
   else
-    gh issue create --repo "$repo" --label "$label" \
+    gh issue create --repo "$repo" --label "$label" --assignee "$assignee" \
       --title "bump 失败：${item##*/}" \
       --body "$(body_with_block "自动创建：[运行日志]($run_url)
 自动关闭条件：该 cask 的 livecheck 恢复后能正常 bump（或本来就无需 bump）。" "$reason")" \
