@@ -1,3 +1,6 @@
+# typed: strict
+# frozen_string_literal: true
+
 cask "dashplayer" do
   version "6.16.0"
   sha256 "eaad166ec8e0f7f05e936a09f3e7fa87d5aed0c047d5a94d93076ae8b9a51ed7"

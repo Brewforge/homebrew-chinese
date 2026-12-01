@@ -26,8 +26,3 @@ jobs:
       # serves a certificate that does not match the host: no hosted runner can
       # pass its online audit, so it gets the offline one.
       offline-audit: cajviewer
-      # TODO: flip to true once the tree passes `brew style` — this tap still
-      # carries offenses in entries that are broken upstream anyway (see
-      # "validate: 新校验发现的坏条目"), and styling them here would drag a
-      # download of every one of them into this pull request.
-      style-whole-tap: false

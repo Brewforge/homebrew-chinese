@@ -6,7 +6,11 @@ cask "obs-cn" do
   sha256 arm:   "92212873b6f84c54285203cac3f846590ac00dfad76b312cf266100ff5edf0c8",
          intel: "45269723d1265563524cb3d635fe090a0b0e1104e3a2eb02ee5355bd16742903"
 
-  url "https://mirrors.tuna.tsinghua.edu.cn/github-release/obsproject/obs-studio/LatestRelease/obs-studio-#{version}-macos-#{arch}.dmg"
+  # TUNA/USTC/NJU/BFSU/HUST no longer carry obs-studio: the project stopped
+  # attaching the macOS dmg to its GitHub releases, so the github-release
+  # mirrors have nothing to sync. The official CDN still serves the same
+  # build the recorded sha256 belongs to.
+  url "https://cdn-fastly.obsproject.com/downloads/obs-studio-#{version}-macos-#{arch}.dmg"
   name "OBS"
   desc "Open-source software for live streaming and screen recording"
   homepage "https://obsproject.com/"

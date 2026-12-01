@@ -11,6 +11,11 @@ cask "gimp-cn" do
          arm64_linux:  "3fd61dbc40b760f7806ffc04c29dc0d93021b799b9d0e6977571c4425d0323b0",
          x86_64_linux: "8b43dc23e58a1b66ace9dd6d4d5f7e8532f3398e6109f95a1ec0b6ad036aa250"
 
+  # Sometimes the upstream build carries a second version component; the suffix
+  # is built here because `Homebrew/SimpleInterpolation` rejects a conditional
+  # inside the string.
+  revision_suffix = "-#{version.csv.second}" if version.csv.second
+
   on_macos do
     app "GIMP.app"
     command_wrapper "gimp", executable: "#{appdir}/GIMP.app/Contents/MacOS/gimp"
@@ -22,13 +27,13 @@ cask "gimp-cn" do
     ]
   end
   on_linux do
-    app_image "GIMP-#{version.csv.first}-#{arch}#{"-#{version.csv.second}" if version.csv.second}.AppImage",
+    app_image "GIMP-#{version.csv.first}-#{arch}#{revision_suffix}.AppImage",
               target: "GIMP.AppImage"
 
     zap trash: "~/.config/GIMP/#{version.major_minor}"
   end
 
-  url "https://mirrors.ustc.edu.cn/gimp/v#{version.major_minor}/#{os}/#{name_start}-#{version.csv.first}-#{arch}#{"-#{version.csv.second}" if version.csv.second}.#{url_end}"
+  url "https://mirrors.ustc.edu.cn/gimp/v#{version.major_minor}/#{os}/#{name_start}-#{version.csv.first}-#{arch}#{revision_suffix}.#{url_end}"
   name "GIMP"
   name "GNU Image Manipulation Program"
   desc "Free and open-source image editor"
