@@ -16,7 +16,7 @@ cask "blender@lts-cn" do
     blender-cn
     blender@lts
   ]
-  depends_on macos: :big_sur
+  depends_on :macos
 
   app "Blender.app"
   command_wrapper "blender",

@@ -29,13 +29,14 @@ cask "name" do
   livecheck do
     "..." # GitHub 项目用 strategy :github_latest
   end
- # 如果 app 自更新
+
+  # 如果 app 自更新
   depends_on macos: ">= :版本"
 
   app "AppName.app"
 
-  preflight do # 未签名 app 需要
-    system_command "xattr", args: ["-cr", "{{staged_path}}/AppName.app"]
+  preflight_steps do # 未签名 app 需要
+    run "xattr -cr {{staged_path}}/AppName.app"
   end
 
   zap trash: [
