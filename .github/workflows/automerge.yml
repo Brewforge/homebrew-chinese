@@ -22,5 +22,5 @@ permissions:
 
 jobs:
   auto-merge-prs:
-    uses: Brewforge/.github/.github/workflows/tap-automerge.yml@main
+    uses: Brewforge/.github/.github/workflows/tap-automerge.yml@v1
     secrets: inherit

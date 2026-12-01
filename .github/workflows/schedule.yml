@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   bump:
-    uses: Brewforge/.github/.github/workflows/tap-bump.yml@main
+    uses: Brewforge/.github/.github/workflows/tap-bump.yml@v1
     with:
       tap: brewforge/chinese
     secrets: inherit
