@@ -1,6 +1,6 @@
 cask "project-graph" do
-  version "4.3.7"
-  sha256 "60ce9b944a50bdff083b3a421d13f5a18ad72237e9aca49e0f962b85106e1bac"
+  version "4.3.8"
+  sha256 "d810ec8968a3b4a586cb54407d15eb418d2cc93eff44ddd10a40c0b53e591344"
 
   url "https://github.com/graphif/project-graph/releases/download/v#{version}/Project.Graph_#{version}_universal.app.tar.gz"
   name "Project Graph"
