@@ -1,9 +1,9 @@
 cask "cockpit-tools" do
   arch arm: "aarch64", intel: "x64"
 
-  version "1.5.5"
-  sha256 arm:   "a1cc42748d7a7a830fcdecc62813732a92d2d0f815e8826fbd2c6f2a34930877",
-         intel: "15521daa5207528e10dbf585b34fdbf585abc71001bfed173945d9e59467836d"
+  version "1.5.7"
+  sha256 arm:   "8e4c636f47c6c11900eff7611e6aa30b2740fd84c585d424b4b4225edf2e224e",
+         intel: "e34fde2fcdb18ad63e1d19472a5fd6a478c9564e2fccba104f735d560390d1dc"
 
   url "https://github.com/jlcodes99/cockpit-tools/releases/download/v#{version}/Cockpit.Tools_#{version}_#{arch}.dmg"
   name "Cockpit Tools"
