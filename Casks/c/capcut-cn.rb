@@ -8,7 +8,9 @@ cask "capcut-cn" do
   homepage "https://www.capcut.cn/"
 
   livecheck do
-    skip "No Infomation Available Found"
+    # 页面只给 Windows 的版本号（当前 0_1.2.57），macOS 安装包是另一条版本线
+    # （0_1.2.14 可用、0_1.2.57 是 404），没有可靠的 mac 版本源。
+    skip "macOS 安装包与页面上的 Windows 版本号不同步"
   end
 
   installer script: {

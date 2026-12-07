@@ -1,16 +1,18 @@
 cask "qoderwork-cn" do
   arch arm: "arm64", intel: "x64"
 
-  version "0.6.1"
+  version "0.9.18"
   sha256 :no_check
 
   url "https://static.qoder.com.cn/qoder-work-cn/releases/latest/QoderWorkCN-#{arch}.dmg"
   name "Qoder"
   desc "AI 驱动的智能编程平台"
-  homepage "https://qoder.com.cn/qoderwork"
+  homepage "https://qoder.com.cn/qoder"
 
   livecheck do
-    skip "No Infomation Available Found"
+    # 同系列的 qoder-cn 也用 electron-builder 的清单；这里读的是 QoderWork 自己的。
+    url "https://static.qoder.com.cn/qoder-work-cn/releases/latest-mac.yml"
+    strategy :electron_builder
   end
 
   depends_on :macos
