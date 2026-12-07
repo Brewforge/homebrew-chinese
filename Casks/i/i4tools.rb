@@ -1,5 +1,5 @@
 cask "i4tools" do
-  version "9.12"
+  version "9.12.019"
   sha256 :no_check
 
   url "https://url.i4.cn/FFRBr2aa"
@@ -9,7 +9,10 @@ cask "i4tools" do
   homepage "https://i4.cn/"
 
   livecheck do
-    skip "no available info"
+    # 短链 302 到 d-updater 上带版本号的文件名，所以读 Location 头即可。
+    url "https://url.i4.cn/FFRBr2aa"
+    regex(/i4Tools_v?(\d+(?:[._]\d+)+)_arm64\.dmg/i)
+    strategy :header_match
   end
 
   # url 是 i4.cn 的短链，302 到 d-updater.i4.cn 上的
