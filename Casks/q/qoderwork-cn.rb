@@ -7,7 +7,7 @@ cask "qoderwork-cn" do
   url "https://static.qoder.com.cn/qoder-work-cn/releases/latest/QoderWorkCN-#{arch}.dmg"
   name "Qoder"
   desc "AI 驱动的智能编程平台"
-  homepage "https://qoder.com.cn/qoderwork"
+  homepage "https://qoder.com.cn/qoder"
 
   livecheck do
     # 同系列的 qoder-cn 也用 electron-builder 的清单；这里读的是 QoderWork 自己的。

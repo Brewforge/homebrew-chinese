@@ -22,7 +22,11 @@ jobs:
     with:
       tap: brewforge/chinese
       strict: true
-      # cajviewer.cnki.net sits behind Tencent EdgeOne, whose overseas node
-      # serves a certificate that does not match the host: no hosted runner can
-      # pass its online audit, so it gets the offline one.
-      offline-audit: cajviewer
+      # Two upstreams are unreachable from a hosted runner, so they get the
+      # offline audit instead of the online one:
+      #   cajviewer      -- Tencent EdgeOne's overseas node serves a certificate
+      #                     that does not match the host.
+      #   capcut-cn      -- lf3-package.vlabstatic.com resets the TLS handshake
+      #                     (`curl: (35) ... unexpected eof`) from outside
+      #                     mainland China.
+      offline-audit: cajviewer capcut-cn
