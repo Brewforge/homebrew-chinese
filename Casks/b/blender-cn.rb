@@ -1,6 +1,6 @@
 cask "blender-cn" do
-  version "5.3.0"
-  sha256 "2d802b54766741e612cead50b03ebbc8eb64dadc71eda932573d256b8a784720"
+  version "5.3.1"
+  sha256 "06033f8b57a87dc29cd93ad0046cb9b8aabfdcc7f03414bf31d652670da7288f"
 
   url "https://mirrors.tuna.tsinghua.edu.cn/blender/release/Blender#{version.major_minor}/blender-#{version}-macos-arm64.dmg"
   name "Blender"
