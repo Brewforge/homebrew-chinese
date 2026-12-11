@@ -1,5 +1,5 @@
 cask "i4tools" do
-  version "9.12.019"
+  version "9.13.005"
   sha256 :no_check
 
   url "https://url.i4.cn/FFRBr2aa"
