@@ -15,22 +15,14 @@ cask "flowus" do
   desc "类 Notion 和飞书的笔记协作软件"
   homepage "https://flowus.cn/"
 
+  # 上游把桌面客户端下载收进了登录态：所有 desktopdownload*.flowus.cn 的路径都返回
+  # 下载页的 SPA 兜底 HTML（14809 字节），`/api/*` 一律 401，页面上的按钮只指向分享页
+  # 与浏览器扩展商店；App Store 只有 iOS 版（没有 MacDesktop）。没有公开直链可跟。
   livecheck do
-    url "https://flowus.cn/download"
-    strategy :page_match do |page|
-      require "net/http"
-      require "uri"
-
-      page.scan(/download-([0-9a-f]+)\.js/).map do |match|
-        uri = URI("https://cdn2.flowus.cn/assets/_next/static/chunks/pages/download-#{match[0]}.js")
-        res = Net::HTTP.get_response(uri)
-
-        next unless res.is_a?(Net::HTTPSuccess)
-
-        res.body.match(/macVersion:"([^"]+)"/)[1]
-      end
-    end
+    skip "上游不再提供公开的客户端下载地址"
   end
+
+  disable! date: "2026-12-13", because: "上游已不再提供公开的客户端下载地址"
 
   depends_on :macos
 

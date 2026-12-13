@@ -22,11 +22,16 @@ jobs:
     with:
       tap: brewforge/chinese
       strict: true
-      # Two upstreams are unreachable from a hosted runner, so they get the
+      # Entries whose download cannot succeed from a hosted runner get the
       # offline audit instead of the online one:
       #   cajviewer      -- Tencent EdgeOne's overseas node serves a certificate
       #                     that does not match the host.
       #   capcut-cn      -- lf3-package.vlabstatic.com resets the TLS handshake
       #                     (`curl: (35) ... unexpected eof`) from outside
       #                     mainland China.
-      offline-audit: cajviewer capcut-cn
+      #   flowus         -- disabled, because the upstream no longer publishes a
+      #                     public download (every desktopdownload* path serves
+      #                     the site's SPA HTML). `disable!` stops the install but
+      #                     not `brew audit --online`, which still downloads and
+      #                     then fails to unpack the HTML as a zip.
+      offline-audit: cajviewer capcut-cn flowus
