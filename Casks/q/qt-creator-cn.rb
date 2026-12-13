@@ -8,8 +8,9 @@ cask "qt-creator-cn" do
   homepage "https://qt.io/developers/"
 
   livecheck do
-    url "https://mirrors.ustc.edu.cn/qtproject/official_releases/qtcreator/latest/"
-    regex(/qt-creator-opensource-mac-universal-(.\d+(\.\d+)+)\.dmg/i)
+    # 版本读 Qt 官方 `latest/`（301 跟随重定向后就是最新版本目录），下载仍走 USTC 镜像。
+    url "https://download.qt.io/official_releases/qtcreator/latest/"
+    regex(/qt-creator-opensource-mac-universal[._-]v?(\d+(?:\.\d+)+)\.dmg/i)
   end
 
   conflicts_with cask: "qt-creator"

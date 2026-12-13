@@ -11,8 +11,10 @@ cask "dbeaver-cn" do
   homepage "https://dbeaver.io/"
 
   livecheck do
-    url "https://mirrors.ustc.edu.cn/github-release/dbeaver/dbeaver/LatestRelease/"
-    regex(/dbeaver-ce-(\d+(\.\d+)+)-macos-#{arch}\.dmg/i)
+    # 版本从上游读（GitHub），下载地址仍走 USTC 镜像：版本检测跑在境外 runner 上，
+    # 让它去读国内目录只会换来 10s 超时；而用户下载要的是国内速度。
+    url "https://github.com/dbeaver/dbeaver"
+    strategy :github_latest
   end
 
   conflicts_with cask: "dbeaver-community"
