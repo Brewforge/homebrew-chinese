@@ -11,8 +11,9 @@ cask "texstudio-cn" do
   homepage "https://github.com/texstudio-org/texstudio/"
 
   livecheck do
-    url "https://mirrors.tuna.tsinghua.edu.cn/github-release/texstudio-org/texstudio/LatestRelease"
-    regex(/texstudio-(\d+(\.\d+){2})-osx\.zip/i)
+    # 同上：版本读上游 GitHub，下载仍走 TUNA 镜像。
+    url "https://github.com/texstudio-org/texstudio"
+    strategy :github_latest
   end
 
   conflicts_with cask: "texstudio"

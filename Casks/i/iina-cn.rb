@@ -8,8 +8,9 @@ cask "iina-cn" do
   homepage "https://iina.io/"
 
   livecheck do
-    url "https://mirrors.tuna.tsinghua.edu.cn/iina"
-    regex(/IINA\.v(\d+(\.\d+)+)\.dmg/i)
+    # 同上：版本读上游 GitHub，下载仍走 TUNA 镜像。
+    url "https://github.com/iina/iina"
+    strategy :github_latest
   end
 
   conflicts_with cask: "iina"
