@@ -136,7 +136,7 @@ brew help
 |   `easytier-gui`   |               [EasyTier-GUI](https://easytier.cn/)               |                   ![a](assets/a.svg)![1](assets/1.svg)                   |
 |    `edrawmax@9`    |                [亿图图示 9](http://edrawsoft.cn)                 |                   ![b](assets/b.svg)![1](assets/1.svg)                   |
 |     `feeluown`     |           [FeelUOwn](http://feeluown.readthedocs.io/)            |                   ![a](assets/a.svg)![1](assets/1.svg)                   |
-|      `flowus`      |                   [FlowUs](https://flowus.cn/)                   |          ![b](assets/b.svg)![1](assets/1.svg)![3](assets/3.svg)          |
+|      `flowus`      |                   [FlowUs](https://flowus.cn/)                   |          ![b](assets/b.svg)![1](assets/1.svg)![3](assets/3.svg)（已停用：上游无公开下载）          |
 |     `i4tools`      |                    [爱思助手](https://i4.cn)                     |                   ![b](assets/b.svg)![1](assets/1.svg)                   |
 |      `iqiyi`       |              [爱奇艺视频](https://app.iqiyi.com/mac/player/index.html)              |          ![b](assets/b.svg)![1](assets/1.svg)![3](assets/3.svg)          |
 |    `keyviz-cn`     |         [Keyviz-cn](https://github.com/zetaloop/keyviz/)         |                   ![a](assets/a.svg)![1](assets/1.svg)                   |
