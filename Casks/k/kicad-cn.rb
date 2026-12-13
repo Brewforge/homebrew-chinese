@@ -1,6 +1,6 @@
 cask "kicad-cn" do
-  version "10.0.9-rc1"
-  sha256 "995847a699e3bd2e55da089dca51bb352d38c074bb89749e6e48e5c05b354f94"
+  version "10.0.9"
+  sha256 "1d4ee0a26649559b257616255f1efbfbf4094ebd3fe493bb72cf7a5a6a8ec742"
 
   url "https://mirrors.tuna.tsinghua.edu.cn/kicad/osx/stable/kicad-unified-universal-#{version}.dmg"
   name "KiCad"
