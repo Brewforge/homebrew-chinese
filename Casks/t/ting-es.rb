@@ -1,6 +1,6 @@
 cask "ting-es" do
-  version "26.11.2"
-  sha256 "c403d7d857209cf5efee246ffd4e66f3ea1cb040061e901fd89faed961052204"
+  version "26.11.3"
+  sha256 "cc99c52c93ce6456760c13606ec4adcd569e8b931f0878599626222a5a99a5f0"
 
   url "https://static.frdic.com/pkg/ting_es/ting_es.dmg?v=#{version}",
       user_agent: :fake
