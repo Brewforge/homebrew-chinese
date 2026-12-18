@@ -1,6 +1,6 @@
 cask "qt-creator-cn" do
-  version "21.0.0"
-  sha256 "b049a1d5bb92c7728fad412979be48d14f4142ed57fa71ca2d1444015e598cb7"
+  version "21.0.1"
+  sha256 "3545e07be1178e9a32bf848e9fca74bc433b557903ac85504857fa6209757fb2"
 
   url "https://mirrors.ustc.edu.cn/qtproject/official_releases/qtcreator/latest/qt-creator-opensource-mac-universal-#{version}.dmg"
   name "Qt Creator"
