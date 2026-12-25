@@ -1,0 +1,28 @@
+name: rerun-unacquired
+
+# GitHub's hosted macOS arm64 capacity shortage fails a job after ~15 minutes
+# without executing a single step ("The job was not acquired by Runner of type
+# hosted even after multiple attempts"). Nothing inside that run can retry it,
+# so this watchdog ticks every 20 minutes and lets the shared workflow decide:
+# it re-runs only runs whose every failed job never got a runner, bounded by
+# attempt count and age. The shared workflow explains why this is a scheduled
+# tick rather than a `workflow_run` reaction.
+on:
+  schedule:
+    - cron: "7,27,47 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+permissions:
+  actions: write
+  checks: read
+  contents: read
+
+jobs:
+  rerun:
+    uses: Brewforge/.github/.github/workflows/tap-rerun-unacquired.yml@v1
+    with:
+      workflows: validate schedule
