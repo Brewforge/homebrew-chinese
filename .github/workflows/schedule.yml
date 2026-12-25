@@ -2,16 +2,19 @@ name: schedule
 
 # The bump scripts live in Brewforge/.github, shared with the other taps.
 #
-# 02:00 UTC is 10:00 Beijing. The nominal hour is not the whole story: GitHub
-# delays scheduled runs by hours under load (the 14:00 Beijing slot was observed
-# landing between 22:30 and 02:48 Beijing), and the mainland mirrors this tap
+# 02:17 UTC is 10:17 Beijing. The minutes are off the hour on purpose: GitHub's
+# `schedule` docs say the start of every hour is the highest-load moment and
+# queued jobs may be delayed or dropped. The nominal hour is not the whole
+# story either: GitHub delays scheduled runs by hours under load (the 14:00
+# Beijing slot was observed landing between 22:30 and 02:48 Beijing), and the
+# mainland mirrors this tap
 # depends on sync on their own clock -- TUNA's `blender` mirror, for one, syncs
 # once a day around 02:40 Beijing. A nominal 10:00 Beijing therefore stays in
 # daylight both with no delay and with a 8-13h one, and always lands after that
 # daily sync, so a release from the previous evening is already mirrored.
 on:
   schedule:
-    - cron: "0 2 * * *"
+    - cron: "17 2 * * *"
   workflow_dispatch:
 
 concurrency:
