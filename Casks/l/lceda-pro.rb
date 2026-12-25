@@ -1,6 +1,6 @@
 cask "lceda-pro" do
-  version "4.1.128"
-  sha256 "43eba15524f90bb35c05a1050f4905eb855b57f9ab7a336a7ff57116e3c09477"
+  version "4.1.140"
+  sha256 "a23ebd6262741c76c4459f951f00512cc01d3d5a5d002cf3b56f3c87c6ec85c3"
 
   url "https://image.lceda.cn/files/lceda-pro-mac-arm64-#{version}.zip"
   name "LCEDA-Pro"
