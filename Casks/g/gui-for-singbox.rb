@@ -1,9 +1,9 @@
 cask "gui-for-singbox" do
   arch arm: "arm64", intel: "amd64"
 
-  version "1.29.0"
-  sha256 arm:   "c1656182b1ea8014946305ceab3c91f729ee6ca288bef686c97e4e0c558be4c2",
-         intel: "614dc6b8a809c1c2ad387d1eabbe00ade9bce70440a138e8b75c8159e5c49add"
+  version "1.30.0"
+  sha256 arm:   "b2fb6b8d3ba95e467cc8ed34e0599c8f986d0ee8fa935523c1d5f94569997bda",
+         intel: "8610de0d419497f462442b78254e1eb48c90d38998a899f11998f419dd20487f"
 
   url "https://github.com/GUI-for-Cores/GUI.for.SingBox/releases/download/v#{version}/GUI.for.SingBox-darwin-#{arch}.zip"
   name "GUI.for.SingBox"
