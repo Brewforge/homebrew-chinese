@@ -1,6 +1,6 @@
 cask "retain-pdf" do
-  version "2026.11.23"
-  sha256 "1869ff38f11ca0b74fa3b6db8708f6dd794864ec60b28bfc31380565070a9a07"
+  version "2026.12.26"
+  sha256 "6c77ed84aedd93da4094c5bc140a2a44a0f96a2a3cbd2159180c8ebd90e03264"
 
   url "https://github.com/wxyhgk/retain-pdf/releases/download/v#{version}/RetainPDF-Mac-#{version}.dmg"
   name "retain-pdf"
