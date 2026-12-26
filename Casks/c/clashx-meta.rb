@@ -1,6 +1,6 @@
 cask "clashx-meta" do
-  version "1.4.48"
-  sha256 "53b8384423507aa305d9411dc2643c0e5ef02da442ff97d307602341301eca12"
+  version "1.4.50"
+  sha256 "49a11f8f72d90cb1b6812b9c8aea268656f4916ca34990a96ce2d9e2bd947f4b"
 
   url "https://github.com/MetaCubeX/ClashX.Meta/releases/download/v#{version}/ClashX.Meta.zip"
   name "ClashX Meta"
