@@ -34,4 +34,8 @@ jobs:
       #                     the site's SPA HTML). `disable!` stops the install but
       #                     not `brew audit --online`, which still downloads and
       #                     then fails to unpack the HTML as a zip.
-      offline-audit: cajviewer capcut-cn flowus
+      #   lceda-pro      -- lceda.cn sits behind Huawei WAF which answers 403 to
+      #                     hosted-runner IPs (the homepage check fails), and its
+      #                     CDN download times out from there. The mirrors are
+      #                     reachable from mainland China, where users are.
+      offline-audit: cajviewer capcut-cn flowus lceda-pro
