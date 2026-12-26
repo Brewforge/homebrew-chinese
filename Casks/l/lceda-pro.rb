@@ -8,8 +8,10 @@ cask "lceda-pro" do
   homepage "https://lceda.cn/"
 
   livecheck do
-    url "https://lceda.cn/page/download"
-    regex(/lceda-pro-mac-arm64-(\d+(\.\d+)+)/i)
+    # lceda.cn 整站对 GitHub runner 返回 403（华为 WAF 拦 IP）：page 与 /files 都试过。
+    # easyeda.com 是同一产品的国际站，下载页列出同一个版本号。
+    url "https://easyeda.com/page/download"
+    regex(/easyeda-pro-mac-arm64-(\d+(?:\.\d+)+)\.zip/i)
   end
 
   depends_on macos: :ventura
