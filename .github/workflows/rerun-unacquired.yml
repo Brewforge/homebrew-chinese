@@ -8,6 +8,14 @@ name: rerun-unacquired
 # attempt count and age. The shared workflow explains why this is a scheduled
 # tick rather than a `workflow_run` reaction.
 on:
+  # Once a validation or bump run finishes, look at it right away: the first
+  # re-run of a run that never got a runner happens within a minute here.
+  workflow_run:
+    workflows: ["validate", "schedule"]
+    types: [completed]
+  # Later attempts (a `GITHUB_TOKEN`-triggered re-run does not raise another
+  # workflow_run event) ride this tick. GitHub delays or drops `schedule`
+  # events heavily, so in practice it fires every few hours, not 3/hour.
   schedule:
     - cron: "7,27,47 * * * *"
   workflow_dispatch:
