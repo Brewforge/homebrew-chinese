@@ -12,13 +12,16 @@ cask "gui-for-singbox" do
 
   livecheck do
     url :url
-    regex(%r{v(\d+(\.\d+)+(-Alpha)?(-dev\.\d)?)/GUI.for.SingBox-darwin-#{arch}.zip$}i)
-    strategy :github_latest do |json|
-      json["assets"]&.map do |asset|
-        match = asset["browser_download_url"]&.match(regex)
-        next if match.blank?
+    regex(%r{/v?(\d+(?:\.\d+)+)/GUI\.for\.SingBox-darwin-#{arch}\.zip$}i)
+    # 上游用 CI 发 `v2.0.0-dev` 这类开发版（tag 带 -dev / -Alpha），且不标
+    # prerelease —— `:github_latest` 只看最新 release，会拿到它而正则不匹配，
+    # 于是 livecheck 恒 empty（#1740）。改为在全部 release 里挑最近的**正式版**。
+    strategy :github_releases do |releases, regex|
+      releases.filter_map do |release|
+        next if release["draft"] || release["prerelease"]
+        next if release["tag_name"].to_s.match?(/-dev|-Alpha/i)
 
-        match[1].to_s
+        release["assets"]&.filter_map { |asset| asset["browser_download_url"]&.match(regex)&.[](1) }&.first
       end
     end
   end
