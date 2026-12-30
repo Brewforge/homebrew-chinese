@@ -7,11 +7,11 @@ name: schedule
 # queued jobs may be delayed or dropped. The nominal hour is not the whole
 # story either: GitHub delays scheduled runs by hours under load (the 14:00
 # Beijing slot was observed landing between 22:30 and 02:48 Beijing), and the
-# mainland mirrors this tap
-# depends on sync on their own clock -- TUNA's `blender` mirror, for one, syncs
+# mainland mirrors this tap depends on sync on their own clock -- TUNA's
+# `blender` mirror, for one, syncs
 # once a day around 02:40 Beijing. A nominal 10:00 Beijing therefore stays in
-# daylight both with no delay and with a 8-13h one, and always lands after that
-# daily sync, so a release from the previous evening is already mirrored.
+# daylight both with no delay and with an 8-13h one, and always lands after
+# that daily sync, so a release from the previous evening is already mirrored.
 on:
   schedule:
     - cron: "17 2 * * *"
@@ -30,4 +30,9 @@ jobs:
     uses: Brewforge/.github/.github/workflows/tap-bump.yml@v1
     with:
       tap: brewforge/chinese
+      # Same list as validate.yml: entries whose upstream a hosted runner cannot
+      # reach. `brew bump-cask-pr` runs its own `brew audit --online` before
+      # opening the PR and fails there (lceda.cn homepage answers 403), so bump
+      # passes --no-audit for these; validate still audits the pull request.
+      offline-audit: cajviewer capcut-cn flowus lceda-pro
     secrets: inherit
