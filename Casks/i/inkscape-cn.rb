@@ -1,6 +1,5 @@
 cask "inkscape-cn" do
   arch arm: "_arm64", intel: on_system_conditional(macos: "_x86_64")
-  livecheck_folder = on_system_conditional macos: "mac-os-x", linux: "gnulinux/appimage"
   url_end = on_system_conditional macos: "dmg", linux: "AppImage"
 
   version "1.4.4"
@@ -35,17 +34,11 @@ cask "inkscape-cn" do
   homepage "https://inkscape.org/"
 
   livecheck do
-    url "https://inkscape.org/release/all/#{livecheck_folder}/"
-    regex(%r{/inkscape[._-]v?(\d+(?:\.\d+)+)/?["' >].*?Inkscape[._-]v?(\d+(?:\.\d+)+)#{arch}\.#{url_end}}im)
-    strategy :page_match do |page, regex|
-      # Match within individual row elements to ensure the regex doesn't capture
-      # a release version and file name version from separate releases
-      page.scan(%r{<tr[^>]*?>(.*?)</tr>}im).filter_map do |row|
-        match = row[0].match(regex)
-        next unless match
-
-        match.values_at(1, 2).uniq.join(",")
-      end
-    end
+    # inkscape.org 对 GitHub runner 返回 403，改读下载同源的镜像目录列表。
+    # 列表里混着历史快照名（如 Inkscape-1.4.028868_arm64.dmg），每段限 1–2 位
+    # 数字把它排除，否则版本比较会把它当成比 1.4.4 更新。
+    url "https://mirror.nju.edu.cn/inkscape/"
+    regex(/Inkscape-(\d{1,2}(?:\.\d{1,2}){2})#{arch}\.#{url_end}/i)
+    strategy :page_match
   end
 end
