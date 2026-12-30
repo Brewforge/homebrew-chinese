@@ -9,13 +9,19 @@ cask "feeluown" do
 
   livecheck do
     url :url
-    regex(%r{v(\d+(\.\d+)+(a\d)?)/FeelUOwnX-macOS(\d+(\.\d+)+)-arm64\.zip$}i)
-    strategy :github_latest do |json|
-      json["assets"]&.map do |asset|
-        match = asset["browser_download_url"]&.match(regex)
-        next if match.blank?
+    regex(%r{v(\d+(?:\.\d+)+(?:a\d+)?)/FeelUOwnX-macOS(\d+(?:\.\d+)+)-arm64\.zip$}i)
+    # 上游个别 release 只有 Windows 包（v5.2 的 macOS 构建被 runner 容量取消），
+    # 用 :github_releases 跳过没有 macOS 资产的 release，取带 macOS 资产的最大版本。
+    strategy :github_releases do |releases, regex|
+      releases.filter_map do |release|
+        next if release["draft"] || release["prerelease"]
 
-        "#{match[1]},#{match[4]}"
+        release["assets"]&.filter_map do |asset|
+          match = asset["browser_download_url"]&.match(regex)
+          next if match.blank?
+
+          "#{match[1]},#{match[2]}"
+        end&.first
       end
     end
   end
