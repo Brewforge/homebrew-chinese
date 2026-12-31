@@ -1,6 +1,6 @@
 cask "feeluown" do
-  version "5.1.3,26.7.2"
-  sha256 "ef71150c06095da0e4fe624f17d404d40b371cc8ff88fa7e83faea9cc60562db"
+  version "5.2,15.8.3"
+  sha256 "2e058d0179d95906e58ba2762ba8dc49de83badd04bbb3cc8757c055df376dcf"
 
   url "https://github.com/feeluown/FeelUOwn/releases/download/v#{version.csv.first}/FeelUOwnX-macOS#{version.csv.second}-arm64.zip"
   name "FeelUOwn"
