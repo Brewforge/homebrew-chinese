@@ -1,9 +1,9 @@
 cask "sparkle" do
   arch arm: "arm64", intel: "x64"
 
-  version "1.26.11"
-  sha256 arm:   "ac1278aedacc706bb1ec3b79440762ff74c7f6b2a11814d3691e0e873a980f8c",
-         intel: "81c03c435d95705f30029121edcc8e51fc439f4956415fd442d29727e0952e04"
+  version "1.26.12"
+  sha256 arm:   "b82a3a1800d388964aa5a3fb9f75493408297e0e08fb9eb05dd42d03fc08f2a1",
+         intel: "eea2733e60696d5f2bc01c1e53bd0caa2b261bf6fcfd026a1d6e328fe06b6a8c"
 
   url "https://github.com/xishang0128/sparkle/releases/download/#{version}/sparkle-macos-#{version}-#{arch}.pkg"
   name "sparkle"
